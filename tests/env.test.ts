@@ -19,7 +19,7 @@ describe("environment separation", () => {
     expect(() =>
       getServerEnv({
         ...base,
-        VERCEL_ENV: "preview",
+        DEPLOY_ENV: "preview",
         DATABASE_ENVIRONMENT: "production",
       }),
     ).toThrow(/Preview deployments/));
@@ -28,7 +28,7 @@ describe("environment separation", () => {
       getServerEnv({
         ...base,
         NODE_ENV: "production",
-        VERCEL_ENV: "production",
+        DEPLOY_ENV: "production",
         DATABASE_ENVIRONMENT: "preview",
       }),
     ).toThrow(/Production runtime/));
