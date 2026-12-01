@@ -33,7 +33,7 @@ app.use("*", async (c, next) => {
 app.onError((error, c) => {
   if (error instanceof AuthorizationError)
     return c.json({ error: error.message }, error.status);
-  const requestId = c.req.header("x-vercel-id") || crypto.randomUUID();
+  const requestId = c.req.header("cf-ray") || crypto.randomUUID();
   console.error("API request failed", {
     requestId,
     name: error.name,

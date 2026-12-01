@@ -10,7 +10,8 @@ const serverEnvSchema = z.object({
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),
-  VERCEL_ENV: z.enum(["development", "preview", "production"]).optional(),
+  // "preview" marks a preview deployment, which may never use the production database.
+  DEPLOY_ENV: z.enum(["development", "preview", "production"]).optional(),
   DATABASE_URL: z
     .string()
     .url()
@@ -61,18 +62,12 @@ const serverEnvSchema = z.object({
 
 export function getServerEnv(source: NodeJS.ProcessEnv = process.env) {
   const runtime =
-    source.VERCEL_ENV ??
+    source.DEPLOY_ENV ??
     (source.NODE_ENV === "production" ? "production" : "development");
 
   let origin = source.APP_ORIGIN;
   if (!origin || (runtime === "production" && origin.includes("localhost"))) {
-    const vercelHost =
-      source.VERCEL_PROJECT_PRODUCTION_URL ||
-      source.VERCEL_URL ||
-      new URL(ACADEMY_BRAND.origin).host;
-    origin = vercelHost.startsWith("http")
-      ? vercelHost
-      : `https://${vercelHost}`;
+    origin = ACADEMY_BRAND.origin;
   }
 
   const defaultDbEnv =
