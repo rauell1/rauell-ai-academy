@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Clock3, Layers3, Sparkles } from "lucide-react";
+import { ArrowUpRight, Clock3, Layers3 } from "lucide-react";
 import type { Course } from "@/data/academy";
 
 export function CourseCard({

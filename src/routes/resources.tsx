@@ -150,6 +150,8 @@ function Resources() {
 
   useEffect(() => {
     if (!activeCaseStudy) {
+      // Starts or stops the simulated telemetry stream for the chosen case study.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsStreaming(false);
       setStreamedTelemetry(null);
       return;

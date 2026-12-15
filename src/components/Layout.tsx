@@ -1,6 +1,6 @@
 import { AcademyLogo } from "./AcademyLogo";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowUpRight, Menu, X, Sparkles, Terminal } from "lucide-react";
+import { ArrowUpRight, Menu, X, Terminal } from "lucide-react";
 import { Component, type ReactNode, useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { useRbac } from "@/lib/use-rbac";
@@ -64,10 +64,16 @@ const nav = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session } = authClient.useSession();
   const { data: rbac } = useRbac();
 
-  useEffect(() => setOpen(false), [location.pathname]);
+  // Close the menu when the route changes (reset during render, as React
+  // recommends, instead of in an effect).
+  const [menuPath, setMenuPath] = useState(location.pathname);
+  if (menuPath !== location.pathname) {
+    setMenuPath(location.pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     if (!open) return;

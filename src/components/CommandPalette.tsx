@@ -191,9 +191,13 @@ export function CommandPalette() {
       .slice(0, 10);
   }, [allItems, query]);
 
-  useEffect(() => {
+  // Reset the highlighted result when the query changes (during render, as
+  // React recommends, instead of in an effect).
+  const [indexedQuery, setIndexedQuery] = useState(query);
+  if (indexedQuery !== query) {
+    setIndexedQuery(query);
     setSelectedIndex(0);
-  }, [query]);
+  }
 
   function handleSelect(item: SearchItem) {
     setIsOpen(false);

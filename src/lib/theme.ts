@@ -62,6 +62,8 @@ export function useTheme() {
 
   useEffect(() => {
     applyTheme(theme);
+    // "system" depends on the OS colour scheme, an external source read here.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setResolvedTheme(resolveTheme(theme));
 
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");

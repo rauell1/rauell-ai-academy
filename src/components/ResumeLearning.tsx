@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, CheckCircle2, Play } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { getCourseBySlug } from "@/data/canonical-curriculum";
 import { safeStorageGet, useCourseProgress } from "@/lib/learning-progress";
 

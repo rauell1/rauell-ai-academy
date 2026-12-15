@@ -7,7 +7,6 @@ import {
   Clock3,
   Layers3,
   Lock,
-  PlayCircle,
   Circle,
 } from "lucide-react";
 import { useState } from "react";
