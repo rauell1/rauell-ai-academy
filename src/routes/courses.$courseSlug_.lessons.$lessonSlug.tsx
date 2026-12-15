@@ -180,10 +180,15 @@ function LessonContent() {
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, [sidebarOpen]);
-  useEffect(() => {
+  // Reset the sidebar and completion status when the lesson changes (during
+  // render, as React recommends, instead of in an effect).
+  const lessonKey = `${courseSlug}/${lessonSlug}`;
+  const [shownLesson, setShownLesson] = useState(lessonKey);
+  if (shownLesson !== lessonKey) {
+    setShownLesson(lessonKey);
     setSidebarOpen(false);
     setStatus({ busy: false, done: false, synced: false, error: "" });
-  }, [courseSlug, lessonSlug]);
+  }
   const currentIdx = allLessons.findIndex((l) => l.slug === lessonSlug);
   const prevLesson = currentIdx > 0 ? allLessons[currentIdx - 1] : null;
   const nextLesson =

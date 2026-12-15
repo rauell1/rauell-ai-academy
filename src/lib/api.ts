@@ -70,8 +70,16 @@ export function useApi<T>(path: string | null) {
       if (!request.signal.aborted) setLoading(false);
     }
   }, [path]);
-  useEffect(() => {
+  // Drop the previous path's data during render when the path changes.
+  const [dataPath, setDataPath] = useState(path);
+  if (dataPath !== path) {
+    setDataPath(path);
     setData(null);
+  }
+  useEffect(() => {
+    // load() synchronises with the API (an external system), so its state
+    // updates belong in this effect.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
     return () => controller.current?.abort();
   }, [load]);

@@ -74,6 +74,8 @@ function ProjectSubmissionWorkshop() {
       const saved = localStorage.getItem(storageKey);
       if (saved) {
         const parsed = JSON.parse(saved);
+        // The saved draft lives in localStorage, an external store keyed by project.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         if (parsed.formData) setFormData(parsed.formData);
         if (parsed.checkedRubric) setCheckedRubric(parsed.checkedRubric);
         if (parsed.savedAt) setDraftSavedAt(parsed.savedAt);

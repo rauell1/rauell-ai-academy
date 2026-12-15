@@ -2,13 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   CheckCircle2,
-  Cpu,
   FlaskConical,
   Layers3,
   ShieldCheck,
-  Sparkles,
   Terminal,
 } from "lucide-react";
 import { courses, pathways, labs } from "@/data/academy";
