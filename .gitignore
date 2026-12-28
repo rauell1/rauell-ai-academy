@@ -18,3 +18,4 @@ src/server/video-blob-manifest.json
 # Cloudflare (Wrangler state, local secrets)
 /.wrangler/
 .dev.vars
+public/sitemap.xml
